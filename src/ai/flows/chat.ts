@@ -42,6 +42,7 @@ const chatFlow = ai.defineFlow(
   async input => {
     const {history, message} = input;
     const {output} = await ai.generate({
+      model: 'googleai/gemini-2.5-flash-preview',
       history: history.map(h => ({
         role: h.role,
         content: h.content,
