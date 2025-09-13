@@ -1,49 +1,23 @@
 
 'use client';
 
-import { Activity, Code, Film, MessageCircle } from 'lucide-react';
+import { Activity as ActivityIcon, Code, Film, MessageCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '../ui/card';
 
-const activities = [
-  {
-    id: 1,
-    description: 'Checked email',
-    timestamp: '5 minutes ago',
-    category: 'productive',
-    icon: <MessageCircle className="h-5 w-5" />,
-  },
-  {
-    id: 2,
-    description: 'Scrolled social media feed',
-    timestamp: '15 minutes ago',
-    category: 'distracting',
-    icon: <Activity className="h-5 w-5" />,
-  },
-  {
-    id: 3,
-    description: 'Worked on a coding project',
-    timestamp: '1 hour ago',
-    category: 'productive',
-    icon: <Code className="h-5 w-5" />,
-  },
-  {
-    id: 4,
-    description: 'Watched a video online',
-    timestamp: '2 hours ago',
-    category: 'distracting',
-    icon: <Film className="h-5 w-5" />,
-  },
-    {
-    id: 5,
-    description: 'Read documentation',
-    timestamp: '3 hours ago',
-    category: 'productive',
-    icon: <Code className="h-5 w-5" />,
-  },
-];
+export type Activity = {
+  id: number;
+  description: string;
+  timestamp: string;
+  category: 'productive' | 'distracting';
+  icon: React.ReactNode;
+};
 
-export function RecentActivity() {
+type RecentActivityProps = {
+  activities: Activity[];
+}
+
+export function RecentActivity({ activities }: RecentActivityProps) {
   return (
     <div className="space-y-4">
       {activities.map((activity) => (

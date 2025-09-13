@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PlusCircle } from 'lucide-react';
+import { Loader2, PlusCircle } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -22,14 +22,62 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { categorizeActivity } from '@/ai/flows/categorize-digital-activities';
+import { useToast } from '@/hooks/use-toast';
+import { Activity } from './RecentActivity';
 
-export function LogActivityForm() {
+type LogActivityFormProps = {
+  onAddActivity: (activity: Omit<Activity, 'id' | 'timestamp' | 'icon'>) => void;
+};
+
+export function LogActivityForm({ onAddActivity }: LogActivityFormProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [description, setDescription] = useState('');
+  const [duration, setDuration] = useState('');
+  const [category, setCategory] = useState<'productive' | 'distracting' | 'neutral' | ''>('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Logic to handle form submission would go here
-    setIsOpen(false);
+    if (!description || !duration) return;
+
+    setIsProcessing(true);
+    let activityCategory = category;
+
+    try {
+      // If category is not set or neutral, let AI decide
+      if (!category || category === 'neutral') {
+        const result = await categorizeActivity({ activityDescription: description });
+        activityCategory = result.category;
+        toast({
+          title: 'Activity Auto-Categorized',
+          description: `"${description}" was categorized as ${result.category}. Reason: ${result.reason}`,
+        });
+      }
+      
+      onAddActivity({
+        description,
+        category: activityCategory as 'productive' | 'distracting',
+      });
+
+      // Reset form and close dialog
+      setDescription('');
+      setDuration('');
+      setCategory('');
+      setIsOpen(false);
+
+    } catch (error) {
+      console.error("Failed to categorize activity:", error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not categorize the activity. Please try again.',
+      });
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   return (
@@ -57,6 +105,8 @@ export function LogActivityForm() {
                 id="description"
                 placeholder="e.g., Read documentation"
                 className="col-span-3"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
                 required
               />
             </div>
@@ -69,6 +119,8 @@ export function LogActivityForm() {
                 type="number"
                 placeholder="in minutes"
                 className="col-span-3"
+                value={duration}
+                onChange={(e) => setDuration(e.target.value)}
                 required
               />
             </div>
@@ -76,20 +128,23 @@ export function LogActivityForm() {
               <Label htmlFor="category" className="text-right">
                 Category
               </Label>
-              <Select required>
+              <Select onValueChange={(value: 'productive' | 'distracting' | 'neutral') => setCategory(value)} value={category}>
                 <SelectTrigger className="col-span-3">
-                  <SelectValue placeholder="Select a category" />
+                  <SelectValue placeholder="Let AI decide..." />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="neutral">Let AI decide</SelectItem>
                   <SelectItem value="productive">Productive</SelectItem>
                   <SelectItem value="distracting">Distracting</SelectItem>
-                  <SelectItem value="neutral">Neutral</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
           <DialogFooter>
-            <Button type="submit">Save Activity</Button>
+            <Button type="submit" disabled={isProcessing}>
+              {isProcessing && <Loader2 className="mr-2 animate-spin" />}
+              Save Activity
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

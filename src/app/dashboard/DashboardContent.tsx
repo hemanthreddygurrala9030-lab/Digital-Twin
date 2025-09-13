@@ -9,15 +9,41 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { DailyGoalTracker } from '@/components/dashboard/DailyGoalTracker';
-import { RecentActivity } from '@/components/dashboard/RecentActivity';
+import { RecentActivity, Activity } from '@/components/dashboard/RecentActivity';
 import { TimeAllocationChart } from '@/components/landing/TimeAllocationChart';
 import { WeeklyTrendsChart } from '@/components/landing/WeeklyTrendsChart';
+import { useEffect, useState } from 'react';
+import { generatePersonalizedInsights, GeneratePersonalizedInsightsOutput } from '@/ai/flows/generate-personalized-insights';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type DashboardContentProps = {
   activeView: 'dashboard' | 'goals' | 'activity' | 'insights' | 'profile';
+  activities: Activity[];
 };
 
-export function DashboardContent({ activeView }: DashboardContentProps) {
+export function DashboardContent({ activeView, activities }: DashboardContentProps) {
+  const [insights, setInsights] = useState<GeneratePersonalizedInsightsOutput | null>(null);
+  const [loadingInsights, setLoadingInsights] = useState(false);
+
+  useEffect(() => {
+    if (activeView === 'insights') {
+      const fetchInsights = async () => {
+        setLoadingInsights(true);
+        try {
+          const digitalHabitsData = JSON.stringify(activities);
+          const result = await generatePersonalizedInsights({ digitalHabitsData });
+          setInsights(result);
+        } catch (error) {
+          console.error('Error fetching insights:', error);
+          setInsights({ insights: 'Could not load insights at the moment. Please try again later.' });
+        } finally {
+          setLoadingInsights(false);
+        }
+      };
+      fetchInsights();
+    }
+  }, [activeView, activities]);
+
   switch (activeView) {
     case 'dashboard':
       return (
@@ -66,7 +92,7 @@ export function DashboardContent({ activeView }: DashboardContentProps) {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <RecentActivity />
+            <RecentActivity activities={activities} />
           </CardContent>
         </Card>
       );
@@ -80,13 +106,17 @@ export function DashboardContent({ activeView }: DashboardContentProps) {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-foreground/80">
-              Based on your activity, we've noticed you spend a significant
-              amount of time on social media during work hours. Consider
-              scheduling specific 'social media breaks' to avoid context
-              switching and improve focus. Setting app timers on your phone
-              could also help you be more mindful of your usage.
-            </p>
+            {loadingInsights ? (
+               <div className="space-y-2">
+                <Skeleton className="h-4 w-[90%]" />
+                <Skeleton className="h-4 w-[80%]" />
+                <Skeleton className="h-4 w-[85%]" />
+              </div>
+            ) : (
+              <p className="text-foreground/80">
+                {insights?.insights}
+              </p>
+            )}
           </CardContent>
         </Card>
       );

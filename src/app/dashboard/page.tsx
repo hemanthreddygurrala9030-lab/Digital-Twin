@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import {
-  Activity,
+  Activity as ActivityIcon,
   Home,
   LogOut,
   Menu,
@@ -20,12 +20,64 @@ import Chatbot from '@/components/dashboard/Chatbot';
 import { LogActivityForm } from '@/components/dashboard/LogActivityForm';
 import { DashboardContent } from '@/app/dashboard/DashboardContent';
 import { cn } from '@/lib/utils';
+import { Activity } from '@/components/dashboard/RecentActivity';
+import { Code, Film, MessageCircle } from 'lucide-react';
 
 type View = 'dashboard' | 'goals' | 'activity' | 'insights' | 'profile';
+
+const initialActivities: Activity[] = [
+  {
+    id: 1,
+    description: 'Checked email',
+    timestamp: '5 minutes ago',
+    category: 'productive',
+    icon: <MessageCircle className="h-5 w-5" />,
+  },
+  {
+    id: 2,
+    description: 'Scrolled social media feed',
+    timestamp: '15 minutes ago',
+    category: 'distracting',
+    icon: <ActivityIcon className="h-5 w-5" />,
+  },
+  {
+    id: 3,
+    description: 'Worked on a coding project',
+    timestamp: '1 hour ago',
+    category: 'productive',
+    icon: <Code className="h-5 w-5" />,
+  },
+  {
+    id: 4,
+    description: 'Watched a video online',
+    timestamp: '2 hours ago',
+    category: 'distracting',
+    icon: <Film className="h-5 w-5" />,
+  },
+    {
+    id: 5,
+    description: 'Read documentation',
+    timestamp: '3 hours ago',
+    category: 'productive',
+    icon: <Code className="h-5 w-5" />,
+  },
+];
+
 
 export default function DashboardPage() {
   const [activeView, setActiveView] = useState<View>('dashboard');
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [activities, setActivities] = useState<Activity[]>(initialActivities);
+
+  const handleAddActivity = (activity: Omit<Activity, 'id' | 'timestamp' | 'icon'>) => {
+    const newActivity: Activity = {
+      ...activity,
+      id: Date.now(),
+      timestamp: 'Just now',
+      icon: <ActivityIcon className="h-5 w-5" />,
+    };
+    setActivities(prev => [newActivity, ...prev]);
+  }
 
   const handleLinkClick = (view: View) => {
     setActiveView(view);
@@ -64,7 +116,7 @@ export default function DashboardPage() {
           activeView === 'activity' && 'bg-muted text-primary'
         )}
       >
-        <Activity className="h-4 w-4" />
+        <ActivityIcon className="h-4 w-4" />
         Recent Activity
       </Link>
       <Link
@@ -113,7 +165,7 @@ export default function DashboardPage() {
           activeView === 'activity' && 'bg-muted text-foreground'
         )}
       >
-        <Activity className="h-5 w-5" />
+        <ActivityIcon className="h-5 w-5" />
         Recent Activity
       </Link>
       <Link
@@ -221,11 +273,11 @@ export default function DashboardPage() {
             <h1 className="text-xl font-bold tracking-tight capitalize">
               {activeView === 'dashboard' ? 'Your Dashboard' : `${activeView}`}
             </h1>
-            <LogActivityForm />
+            <LogActivityForm onAddActivity={handleAddActivity} />
           </div>
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 overflow-auto">
-          <DashboardContent activeView={activeView} />
+          <DashboardContent activeView={activeView} activities={activities} />
         </main>
         <Chatbot />
       </div>
