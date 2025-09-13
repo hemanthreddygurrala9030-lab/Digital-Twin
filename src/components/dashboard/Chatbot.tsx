@@ -9,10 +9,11 @@ import { chat, ChatInput } from '@/ai/flows/chat';
 import { ScrollArea } from '../ui/scroll-area';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { cn } from '@/lib/utils';
+import {type Part, Role} from 'genkit';
 
 type Message = {
-  role: 'user' | 'model';
-  content: string;
+  role: Role;
+  content: Part[];
 };
 
 export default function Chatbot() {
@@ -34,46 +35,48 @@ export default function Chatbot() {
   const handleSend = async () => {
     if (!input.trim()) return;
 
-    const userMessage: Message = { role: 'user', content: input };
+    const userMessage: Message = { role: 'user', content: [{text: input}] };
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setIsLoading(true);
 
     try {
       const chatInput: ChatInput = {
-        history: messages.map(m => ({
-          role: m.role,
-          content: [{ text: m.content }]
-        })),
+        history: messages,
         message: input,
       };
 
       const response = await chat(chatInput);
-      const modelMessage: Message = { role: 'model', content: response.message };
+      const modelMessage: Message = { role: 'model', content: [{text: response.message}] };
       setMessages((prev) => [...prev, modelMessage]);
     } catch (error) {
       console.error('Chatbot error:', error);
-      const errorMessage: Message = { role: 'model', content: "Sorry, I'm having trouble connecting. Please try again later." };
+      const errorMessage: Message = { role: 'model', content: [{text: "Sorry, I'm having trouble connecting. Please try again later."}] };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
     }
   };
 
+  const getMessageText = (message: Message) => {
+    const textPart = message.content.find(part => part.text);
+    return textPart?.text || '';
+  }
+
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
         <Button
-          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg bg-accent hover:bg-accent/90 transform hover:scale-110 transition-transform"
+          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg bg-primary hover:bg-primary/90 transform hover:scale-110 transition-transform text-primary-foreground"
           size="icon"
         >
-          <Sparkles className="h-8 w-8 text-accent-foreground" />
+          <Sparkles className="h-8 w-8" />
         </Button>
       </SheetTrigger>
       <SheetContent className="flex w-full flex-col sm:max-w-md p-0">
         <SheetHeader className="p-6 pb-4 border-b">
           <SheetTitle className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-accent" />
+            <Sparkles className="h-5 w-5 text-primary" />
             Chat with your Digital Twin
           </SheetTitle>
         </SheetHeader>
@@ -98,7 +101,7 @@ export default function Chatbot() {
                       : 'bg-muted'
                   )}
                 >
-                  <p>{message.content}</p>
+                  <p>{getMessageText(message)}</p>
                 </div>
                 {message.role === 'user' && (
                   <Avatar className="h-8 w-8 border">
