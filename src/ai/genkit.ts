@@ -4,8 +4,8 @@ import {googleAI} from '@genkit-ai/googleai';
 export const ai = genkit({
   plugins: [
     googleAI({
-      apiVersion: ['v1beta'],
+      apiVersion: 'v1beta',
     }),
   ],
-  model: 'googleai/gemini-2.5-flash-preview',
+  // model: 'googleai/gemini-2.5-flash-preview', // Out-commented to let Genkit pick the default
 });

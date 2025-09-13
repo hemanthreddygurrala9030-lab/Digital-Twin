@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {type Part, Role} from 'genkit';
 import {z} from 'genkit';
 
 const ChatInputSchema = z.object({
@@ -41,7 +42,10 @@ const chatFlow = ai.defineFlow(
   async input => {
     const {history, message} = input;
     const {output} = await ai.generate({
-      history: history,
+      history: history.map(h => ({
+        role: h.role,
+        content: h.content,
+      })) as {role: Role, content: Part[]},
       prompt: message,
     });
     return {

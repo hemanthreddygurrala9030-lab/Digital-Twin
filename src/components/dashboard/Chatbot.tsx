@@ -44,10 +44,9 @@ export default function Chatbot() {
 
     try {
       const chatInput: ChatInput = {
-        // The history needs to be an array of objects with role and content (which is an array of parts)
         history: newMessages.slice(0, -1).map(m => ({
-          role: m.role,
-          content: m.content,
+          role: m.role as 'user' | 'model',
+          content: m.content as {text: string}[],
         })),
         message: input,
       };
@@ -150,4 +149,5 @@ export default function Chatbot() {
     </Sheet>
   );
 }
+
 
