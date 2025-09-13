@@ -1,10 +1,11 @@
+
 'use client';
 
 import { useState, useRef, useEffect, type ElementRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { MessageSquare, Send, Bot, User, Loader2, Sparkles } from 'lucide-react';
+import { Bot, Loader2, Send, Sparkles, User } from 'lucide-react';
 import { chat, ChatInput } from '@/ai/flows/chat';
 import { ScrollArea } from '../ui/scroll-area';
 import { Avatar, AvatarFallback } from '../ui/avatar';
@@ -36,13 +37,18 @@ export default function Chatbot() {
     if (!input.trim()) return;
 
     const userMessage: Message = { role: 'user', content: [{text: input}] };
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages: Message[] = [...messages, userMessage];
+    setMessages(newMessages);
     setInput('');
     setIsLoading(true);
 
     try {
       const chatInput: ChatInput = {
-        history: messages,
+        // The history needs to be an array of objects with role and content (which is an array of parts)
+        history: newMessages.slice(0, -1).map(m => ({
+          role: m.role,
+          content: m.content,
+        })),
         message: input,
       };
 
@@ -144,3 +150,4 @@ export default function Chatbot() {
     </Sheet>
   );
 }
+
