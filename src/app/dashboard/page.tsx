@@ -3,11 +3,14 @@
 
 import Link from 'next/link';
 import {
+  Activity,
   Home,
   LogOut,
   Menu,
   Package2,
+  Target,
   User,
+  Zap,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -19,9 +22,10 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { TimeAllocationChart } from '@/components/landing/TimeAllocationChart';
-import { WeeklyTrendsChart } from '@/components/landing/WeeklyTrendsChart';
 import Chatbot from '@/components/dashboard/Chatbot';
+import { DailyGoalTracker } from '@/components/dashboard/DailyGoalTracker';
+import { RecentActivity } from '@/components/dashboard/RecentActivity';
+import { LogActivityForm } from '@/components/dashboard/LogActivityForm';
 
 export default function DashboardPage() {
   return (
@@ -42,6 +46,27 @@ export default function DashboardPage() {
               >
                 <Home className="h-4 w-4" />
                 Dashboard
+              </Link>
+              <Link
+                href="#goals"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+              >
+                <Target className="h-4 w-4" />
+                Daily Goals
+              </Link>
+              <Link
+                href="#activity"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+              >
+                <Activity className="h-4 w-4" />
+                Recent Activity
+              </Link>
+              <Link
+                href="#insights"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+              >
+                <Zap className="h-4 w-4" />
+                Personalized Insights
               </Link>
             </nav>
           </div>
@@ -82,7 +107,7 @@ export default function DashboardPage() {
               <nav className="grid gap-2 text-lg font-medium">
                 <Link
                   href="#"
-                  className="flex items-center gap-2 text-lg font-semibold"
+                  className="flex items-center gap-2 text-lg font-semibold mb-4"
                 >
                   <Package2 className="h-6 w-6" />
                   <span className="sr-only">Digital Balance</span>
@@ -93,6 +118,27 @@ export default function DashboardPage() {
                 >
                   <Home className="h-5 w-5" />
                   Dashboard
+                </Link>
+                 <Link
+                  href="#goals"
+                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
+                >
+                  <Target className="h-5 w-5" />
+                  Daily Goals
+                </Link>
+                <Link
+                  href="#activity"
+                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
+                >
+                  <Activity className="h-5 w-5" />
+                  Recent Activity
+                </Link>
+                <Link
+                  href="#insights"
+                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
+                >
+                  <Zap className="h-5 w-5" />
+                   Personalized Insights
                 </Link>
               </nav>
               <div className="mt-auto">
@@ -115,36 +161,37 @@ export default function DashboardPage() {
               </div>
             </SheetContent>
           </Sheet>
-          <div className="w-full flex-1">
+          <div className="w-full flex-1 flex items-center justify-between">
              <h1 className="text-xl font-bold tracking-tight">Your Dashboard</h1>
+             <LogActivityForm />
           </div>
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 overflow-auto">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
-            <Card>
+            <Card id="goals">
               <CardHeader>
-                <CardTitle>Time Allocation</CardTitle>
+                <CardTitle>Daily Goal Tracker</CardTitle>
                 <CardDescription>
-                  Breakdown of your digital activities.
+                  Your progress towards a balanced digital life.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <TimeAllocationChart />
+                <DailyGoalTracker />
               </CardContent>
             </Card>
-            <Card>
+            <Card id="activity">
               <CardHeader>
-                <CardTitle>Weekly Trends</CardTitle>
+                <CardTitle>Recent Activity</CardTitle>
                 <CardDescription>
-                  Productive vs. distracting hours by day.
+                  A log of your recent digital interactions.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <WeeklyTrendsChart />
+                <RecentActivity />
               </CardContent>
             </Card>
           </div>
-          <Card className="mt-6">
+          <Card id="insights" className="mt-6">
             <CardHeader>
               <CardTitle>Personalized Insights</CardTitle>
               <CardDescription>
