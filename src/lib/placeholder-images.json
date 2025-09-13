@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "Abstract visual of a digital twin or a network connecting with a person's silhouette.",
+      "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
+      "imageHint": "abstract network"
+    },
+    {
+      "id": "problem-image",
+      "description": "Dynamic animation or illustration showing a person overwhelmed by various digital icons.",
+      "imageUrl": "https://picsum.photos/seed/problem/800/600",
+      "imageHint": "person overwhelm"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Portrait of a student.",
+      "imageUrl": "https://picsum.photos/seed/student/100/100",
+      "imageHint": "student portrait"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Portrait of a remote worker.",
+      "imageUrl": "https://picsum.photos/seed/worker/100/100",
+      "imageHint": "worker portrait"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Portrait of a creative professional.",
+      "imageUrl": "https://picsum.photos/seed/creative/100/100",
+      "imageHint": "creative portrait"
+    }
+  ]
 }
