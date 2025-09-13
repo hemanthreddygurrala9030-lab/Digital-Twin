@@ -26,17 +26,17 @@ export default function SolutionSection() {
   ];
 
   return (
-    <section id="solution" className="bg-muted/50 py-16 sm:py-24">
+    <section id="solution" className="bg-muted py-24 sm:py-32">
       <div className="container">
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">Introducing Your Digital Habit Twin</h2>
-          <p className="mt-4 text-lg text-foreground/70">
-            A comprehensive tool designed to help you understand and improve your digital life.
+          <p className="mt-4 text-lg text-foreground/70 max-w-3xl mx-auto">
+            A comprehensive AI tool designed to help you understand, visualize, and improve your digital life.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
-            <Card key={feature.title} className="flex flex-col items-center text-center p-6 bg-card shadow-lg">
+            <Card key={feature.title} className="flex flex-col items-center text-center p-6 bg-card shadow-lg transition-transform transform hover:-translate-y-2">
               <div className="mb-4 text-accent">{feature.icon}</div>
               <CardHeader className="p-0">
                 <CardTitle className="text-xl">{feature.title}</CardTitle>

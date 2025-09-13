@@ -30,23 +30,23 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section id="testimonials" className="py-16 sm:py-24">
+    <section id="testimonials" className="py-24 sm:py-32">
       <div className="container">
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">What Our Users Are Saying</h2>
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((testimonial) => (
             <Card key={testimonial.name} className="bg-card shadow-lg">
-              <CardContent className="pt-6 flex flex-col h-full">
-                <blockquote className="italic text-foreground/80 flex-grow">"{testimonial.quote}"</blockquote>
-                <div className="flex items-center gap-4 mt-6">
+              <CardContent className="pt-8 flex flex-col h-full">
+                <blockquote className="italic text-foreground/80 flex-grow text-lg">"{testimonial.quote}"</blockquote>
+                <div className="flex items-center gap-4 mt-8 pt-6 border-t">
                   <Avatar>
                     <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.avatarHint} />
                     <AvatarFallback>{testimonial.avatarFallback}</AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-semibold">{testimonial.name}</p>
+                    <p className="font-semibold text-base">{testimonial.name}</p>
                     <p className="text-sm text-foreground/70">{testimonial.role}</p>
                   </div>
                 </div>

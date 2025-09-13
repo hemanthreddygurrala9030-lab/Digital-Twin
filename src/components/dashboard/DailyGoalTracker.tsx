@@ -29,19 +29,21 @@ const goals = [
 
 export function DailyGoalTracker() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {goals.map((goal) => {
-        const percentage = (goal.current / goal.goal) * 100;
+        const percentage = Math.min((goal.current / goal.goal) * 100, 100);
         return (
           <div key={goal.name}>
-            <div className="flex justify-between items-end mb-1">
-              <h4 className="font-semibold">{goal.name}</h4>
-              <p className="text-sm text-muted-foreground">
-                {goal.current} / {goal.goal} {goal.unit}
+            <div className="flex justify-between items-end mb-2">
+              <div>
+                <h4 className="font-semibold text-lg">{goal.name}</h4>
+                <p className="text-sm text-muted-foreground">{goal.description}</p>
+              </div>
+              <p className="text-lg font-semibold text-primary">
+                {goal.current} / {goal.goal} <span className="text-sm text-muted-foreground">{goal.unit}</span>
               </p>
             </div>
             <Progress value={percentage} aria-label={`${goal.name} progress`} />
-            <p className="text-xs text-muted-foreground mt-1.5">{goal.description}</p>
           </div>
         );
       })}

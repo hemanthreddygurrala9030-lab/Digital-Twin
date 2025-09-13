@@ -1,15 +1,15 @@
-import { Shield, Twitter, Linkedin } from 'lucide-react';
+import { Package2, Twitter, Linkedin } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="border-t">
+    <footer className="border-t bg-muted/50">
       <div className="container py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div className="flex flex-col items-start">
             <Link href="/" className="flex items-center space-x-2 mb-4">
-              <Shield className="h-6 w-6 text-primary" />
-              <span className="font-bold">Digital Balance</span>
+              <Package2 className="h-6 w-6 text-primary" />
+              <span className="font-bold text-lg">Digital Balance</span>
             </Link>
             <p className="text-sm text-foreground/70">
               Achieve digital well-being through awareness and control.
@@ -21,6 +21,7 @@ export default function Footer() {
               <ul className="space-y-2">
                 <li><Link href="#solution" className="text-sm text-foreground/70 hover:text-primary">Features</Link></li>
                 <li><Link href="#how-it-works" className="text-sm text-foreground/70 hover:text-primary">How it works</Link></li>
+                <li><Link href="#visualizations" className="text-sm text-foreground/70 hover:text-primary">Visualizations</Link></li>
               </ul>
             </div>
             <div>

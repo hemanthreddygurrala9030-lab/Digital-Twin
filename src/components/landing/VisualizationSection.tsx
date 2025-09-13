@@ -7,11 +7,11 @@ import { WeeklyTrendsChart } from "./WeeklyTrendsChart";
 
 export default function VisualizationSection() {
   return (
-    <section id="visualizations" className="bg-muted/50 py-16 sm:py-24">
+    <section id="visualizations" className="bg-muted py-24 sm:py-32">
       <div className="container">
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">Data Visualization Showcase</h2>
-          <p className="mt-4 text-lg text-foreground/70">
+          <p className="mt-4 text-lg text-foreground/70 max-w-3xl mx-auto">
             See exactly where your time goes. Our intuitive visualizations make it easy to understand your habits and make a change.
           </p>
         </div>
@@ -19,12 +19,12 @@ export default function VisualizationSection() {
           opts={{
             align: "start",
           }}
-          className="w-full max-w-2xl mx-auto"
+          className="w-full max-w-4xl mx-auto"
         >
           <CarouselContent>
-            <CarouselItem>
+            <CarouselItem className="md:basis-1/2">
               <div className="p-1">
-                <Card>
+                <Card className="shadow-lg">
                   <CardHeader>
                     <CardTitle>Time Allocation</CardTitle>
                     <CardDescription>Breakdown of your digital activities.</CardDescription>
@@ -35,9 +35,9 @@ export default function VisualizationSection() {
                 </Card>
               </div>
             </CarouselItem>
-            <CarouselItem>
+            <CarouselItem className="md:basis-1/2">
               <div className="p-1">
-                <Card>
+                <Card className="shadow-lg">
                   <CardHeader>
                     <CardTitle>Weekly Trends</CardTitle>
                     <CardDescription>Productive vs. distracting hours by day.</CardDescription>
@@ -49,8 +49,8 @@ export default function VisualizationSection() {
               </div>
             </CarouselItem>
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious className="-left-12" />
+          <CarouselNext className="-right-12" />
         </Carousel>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Split, ZapOff, PieChart } from 'lucide-react';
+import { Card, CardContent } from '../ui/card';
 
 export default function ProblemSection() {
   const problems = [
@@ -21,35 +22,35 @@ export default function ProblemSection() {
   ];
 
   return (
-    <section id="problem" className="py-16 sm:py-24">
+    <section id="problem" className="py-24 sm:py-32">
       <div className="container">
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">Overwhelmed by Digital Distractions?</h2>
-          <p className="mt-4 text-lg text-foreground/70">
-            In today's hyper-connected world, it's easy to lose focus and feel drained.
+          <p className="mt-4 text-lg text-foreground/70 max-w-3xl mx-auto">
+            In today's hyper-connected world, it's easy to lose focus, feel drained, and lose sight of what truly matters. You're not alone.
           </p>
         </div>
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div className="space-y-8">
-            {problems.map((problem) => (
-              <div key={problem.title} className="flex items-start gap-4">
-                <div className="flex-shrink-0">{problem.icon}</div>
-                <div>
-                  <h3 className="text-xl font-semibold">{problem.title}</h3>
-                  <p className="mt-1 text-foreground/80">{problem.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
           <div className="flex items-center justify-center">
             <Image
               src="https://picsum.photos/seed/problem/800/600"
               alt="Person overwhelmed by digital icons"
               width={800}
               height={600}
-              className="rounded-lg shadow-2xl"
+              className="rounded-xl shadow-2xl"
               data-ai-hint="person overwhelm"
             />
+          </div>
+          <div className="space-y-8">
+            {problems.map((problem) => (
+              <div key={problem.title} className="flex items-start gap-6">
+                <div className="flex-shrink-0 mt-1">{problem.icon}</div>
+                <div>
+                  <h3 className="text-xl font-semibold">{problem.title}</h3>
+                  <p className="mt-1 text-foreground/80">{problem.description}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

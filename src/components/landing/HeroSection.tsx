@@ -4,27 +4,31 @@ import Link from 'next/link';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-[80vh] min-h-[600px] w-full">
+    <section className="relative h-[90vh] min-h-[700px] w-full flex items-center justify-center">
       <Image
-        src="https://picsum.photos/seed/hero/1920/1080"
+        src="https://picsum.photos/seed/hero/1920/1280"
         alt="Abstract network connecting with a person's silhouette"
         fill
         className="object-cover"
         data-ai-hint="abstract network"
         priority
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/80 to-background" />
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center">
         <div className="container max-w-4xl">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl font-headline">
-            Your Digital Twin. Your Digital Balance.
+           <span className="text-primary font-semibold tracking-wider uppercase">Your Digital Twin</span>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl font-headline mt-2">
+            Achieve Perfect Digital Balance
           </h1>
-          <p className="mt-6 text-lg text-foreground/80 md:text-xl">
-            Digital Habit Twin models your personal behaviors through digital simulations to help you improve awareness and achieve digital well-being.
+          <p className="mt-6 text-lg text-foreground/80 md:text-xl max-w-2xl mx-auto">
+            Our AI-powered digital twin models your online behavior to help you cultivate focus, improve well-being, and master your digital world.
           </p>
-          <div className="mt-10">
-            <Button size="lg" asChild>
-              <Link href="#visualizations">See Your Habits</Link>
+          <div className="mt-10 flex gap-4 justify-center">
+            <Button size="lg" asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
+              <Link href="/login">Get Started for Free</Link>
+            </Button>
+             <Button size="lg" variant="outline" asChild>
+              <Link href="#visualizations">See How It Works</Link>
             </Button>
           </div>
         </div>
