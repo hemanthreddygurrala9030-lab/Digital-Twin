@@ -12,7 +12,6 @@ const activities = [
     timestamp: '5 minutes ago',
     category: 'productive',
     icon: <MessageCircle className="h-5 w-5" />,
-    color: 'text-green-500',
   },
   {
     id: 2,
@@ -20,7 +19,6 @@ const activities = [
     timestamp: '15 minutes ago',
     category: 'distracting',
     icon: <Activity className="h-5 w-5" />,
-    color: 'text-red-500',
   },
   {
     id: 3,
@@ -28,7 +26,6 @@ const activities = [
     timestamp: '1 hour ago',
     category: 'productive',
     icon: <Code className="h-5 w-5" />,
-    color: 'text-green-500',
   },
   {
     id: 4,
@@ -36,7 +33,6 @@ const activities = [
     timestamp: '2 hours ago',
     category: 'distracting',
     icon: <Film className="h-5 w-5" />,
-     color: 'text-red-500',
   },
     {
     id: 5,
@@ -44,7 +40,6 @@ const activities = [
     timestamp: '3 hours ago',
     category: 'productive',
     icon: <Code className="h-5 w-5" />,
-    color: 'text-green-500',
   },
 ];
 
@@ -54,7 +49,7 @@ export function RecentActivity() {
       {activities.map((activity) => (
          <Card key={activity.id} className="hover:bg-muted/80 transition-colors">
           <CardContent className="p-4 flex items-center gap-4">
-            <div className={`flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center bg-muted ${activity.color}`}>
+            <div className={`flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center bg-muted ${activity.category === 'productive' ? 'text-primary' : 'text-destructive'}`}>
               {activity.icon}
             </div>
             <div className="flex-grow">
