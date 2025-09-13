@@ -11,6 +11,9 @@ export default function Header() {
           <span className="font-bold">Digital Balance</span>
         </Link>
         <div className="flex flex-1 items-center justify-end space-x-2">
+          <Button variant="ghost" asChild>
+            <Link href="/login">Login</Link>
+          </Button>
           <Button asChild>
             <Link href="#cta">Get Started</Link>
           </Button>

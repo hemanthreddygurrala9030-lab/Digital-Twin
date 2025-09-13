@@ -13,7 +13,7 @@ export default function CtaSection() {
         </p>
         <div className="mt-8">
           <Button size="lg" asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link href="#">Get Started for Free</Link>
+            <Link href="/login">Get Started for Free</Link>
           </Button>
         </div>
       </div>
