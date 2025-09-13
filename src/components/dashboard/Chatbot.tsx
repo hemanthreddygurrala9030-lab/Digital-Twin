@@ -72,7 +72,7 @@ export default function Chatbot() {
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
         <Button
-          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg bg-primary hover:bg-primary/90 transform hover:scale-110 transition-transform text-primary-foreground"
+          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg transform hover:scale-110 transition-transform"
           size="icon"
         >
           <Sparkles className="h-8 w-8" />
@@ -132,14 +132,14 @@ export default function Chatbot() {
             )}
           </div>
         </ScrollArea>
-        <div className="flex items-center gap-2 border-t p-4 bg-muted/50">
+        <div className="flex items-center gap-2 border-t p-4 bg-card">
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), handleSend())}
             placeholder="Ask anything..."
             disabled={isLoading}
-            className="bg-background"
+            className="bg-muted/50"
           />
           <Button onClick={handleSend} disabled={isLoading || !input.trim()} size="icon">
             <Send className="h-5 w-5" />
@@ -149,5 +149,3 @@ export default function Chatbot() {
     </Sheet>
   );
 }
-
-
