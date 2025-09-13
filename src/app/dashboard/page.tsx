@@ -12,22 +12,124 @@ import {
   User,
   Zap,
 } from 'lucide-react';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Chatbot from '@/components/dashboard/Chatbot';
-import { DailyGoalTracker } from '@/components/dashboard/DailyGoalTracker';
-import { RecentActivity } from '@/components/dashboard/RecentActivity';
 import { LogActivityForm } from '@/components/dashboard/LogActivityForm';
+import { DashboardContent } from '@/app/dashboard/DashboardContent';
+import { cn } from '@/lib/utils';
+
+type View = 'dashboard' | 'goals' | 'activity' | 'insights' | 'profile';
 
 export default function DashboardPage() {
+  const [activeView, setActiveView] = useState<View>('dashboard');
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+
+  const handleLinkClick = (view: View) => {
+    setActiveView(view);
+    setIsSheetOpen(false); // Close mobile sheet on navigation
+  };
+
+  const navLinks = (
+    <>
+      <Link
+        href="#"
+        onClick={() => handleLinkClick('dashboard')}
+        className={cn(
+          'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+          activeView === 'dashboard' && 'bg-muted text-primary'
+        )}
+      >
+        <Home className="h-4 w-4" />
+        Dashboard
+      </Link>
+      <Link
+        href="#"
+        onClick={() => handleLinkClick('goals')}
+        className={cn(
+          'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+          activeView === 'goals' && 'bg-muted text-primary'
+        )}
+      >
+        <Target className="h-4 w-4" />
+        Daily Goals
+      </Link>
+      <Link
+        href="#"
+        onClick={() => handleLinkClick('activity')}
+        className={cn(
+          'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+          activeView === 'activity' && 'bg-muted text-primary'
+        )}
+      >
+        <Activity className="h-4 w-4" />
+        Recent Activity
+      </Link>
+      <Link
+        href="#"
+        onClick={() => handleLinkClick('insights')}
+        className={cn(
+          'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+          activeView === 'insights' && 'bg-muted text-primary'
+        )}
+      >
+        <Zap className="h-4 w-4" />
+        Personalized Insights
+      </Link>
+    </>
+  );
+
+  const mobileNavLinks = (
+    <>
+      <Link
+        href="#"
+        onClick={() => handleLinkClick('dashboard')}
+        className={cn(
+          'mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground',
+          activeView === 'dashboard' && 'bg-muted text-foreground'
+        )}
+      >
+        <Home className="h-5 w-5" />
+        Dashboard
+      </Link>
+      <Link
+        href="#"
+        onClick={() => handleLinkClick('goals')}
+        className={cn(
+          'mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground',
+          activeView === 'goals' && 'bg-muted text-foreground'
+        )}
+      >
+        <Target className="h-5 w-5" />
+        Daily Goals
+      </Link>
+      <Link
+        href="#"
+        onClick={() => handleLinkClick('activity')}
+        className={cn(
+          'mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground',
+          activeView === 'activity' && 'bg-muted text-foreground'
+        )}
+      >
+        <Activity className="h-5 w-5" />
+        Recent Activity
+      </Link>
+      <Link
+        href="#"
+        onClick={() => handleLinkClick('insights')}
+        className={cn(
+          'mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground',
+          activeView === 'insights' && 'bg-muted text-foreground'
+        )}
+      >
+        <Zap className="h-5 w-5" />
+        Personalized Insights
+      </Link>
+    </>
+  );
+
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
       <div className="hidden border-r bg-muted/40 md:block">
@@ -40,59 +142,36 @@ export default function DashboardPage() {
           </div>
           <div className="flex-1">
             <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
-              <Link
-                href="#"
-                className="flex items-center gap-3 rounded-lg bg-muted px-3 py-2 text-primary transition-all hover:text-primary"
-              >
-                <Home className="h-4 w-4" />
-                Dashboard
-              </Link>
-              <Link
-                href="#goals"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
-              >
-                <Target className="h-4 w-4" />
-                Daily Goals
-              </Link>
-              <Link
-                href="#activity"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
-              >
-                <Activity className="h-4 w-4" />
-                Recent Activity
-              </Link>
-              <Link
-                href="#insights"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
-              >
-                <Zap className="h-4 w-4" />
-                Personalized Insights
-              </Link>
+              {navLinks}
             </nav>
           </div>
           <div className="mt-auto p-4">
             <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
               <Link
-                  href="#"
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
-                >
-                  <User className="h-4 w-4" />
-                  Profile
-                </Link>
-                <Link
-                  href="/"
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
-                >
-                  <LogOut className="h-4 w-4" />
-                  Logout
-                </Link>
+                href="#"
+                onClick={() => handleLinkClick('profile')}
+                className={cn(
+                  'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+                  activeView === 'profile' && 'bg-muted text-primary'
+                )}
+              >
+                <User className="h-4 w-4" />
+                Profile
+              </Link>
+              <Link
+                href="/"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+              >
+                <LogOut className="h-4 w-4" />
+                Logout
+              </Link>
             </nav>
           </div>
         </div>
       </div>
       <div className="flex flex-col">
         <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
-          <Sheet>
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="outline"
@@ -112,103 +191,41 @@ export default function DashboardPage() {
                   <Package2 className="h-6 w-6" />
                   <span className="sr-only">Digital Balance</span>
                 </Link>
-                <Link
-                  href="#"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl bg-muted px-3 py-2 text-foreground hover:text-foreground"
-                >
-                  <Home className="h-5 w-5" />
-                  Dashboard
-                </Link>
-                 <Link
-                  href="#goals"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
-                >
-                  <Target className="h-5 w-5" />
-                  Daily Goals
-                </Link>
-                <Link
-                  href="#activity"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
-                >
-                  <Activity className="h-5 w-5" />
-                  Recent Activity
-                </Link>
-                <Link
-                  href="#insights"
-                  className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
-                >
-                  <Zap className="h-5 w-5" />
-                   Personalized Insights
-                </Link>
+                {mobileNavLinks}
               </nav>
               <div className="mt-auto">
-              <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
-              <Link
-                  href="#"
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
-                >
-                  <User className="h-4 w-4" />
-                  Profile
-                </Link>
-                <Link
-                  href="/"
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
-                >
-                  <LogOut className="h-4 w-4" />
-                  Logout
-                </Link>
-            </nav>
+                <nav className="grid gap-2 text-base font-medium">
+                  <Link
+                    href="#"
+                    onClick={() => handleLinkClick('profile')}
+                     className={cn(
+                      'mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground',
+                      activeView === 'profile' && 'bg-muted text-foreground'
+                    )}
+                  >
+                    <User className="h-5 w-5" />
+                    Profile
+                  </Link>
+                  <Link
+                    href="/"
+                    className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
+                  >
+                    <LogOut className="h-5 w-5" />
+                    Logout
+                  </Link>
+                </nav>
               </div>
             </SheetContent>
           </Sheet>
           <div className="w-full flex-1 flex items-center justify-between">
-             <h1 className="text-xl font-bold tracking-tight">Your Dashboard</h1>
-             <LogActivityForm />
+            <h1 className="text-xl font-bold tracking-tight capitalize">
+              {activeView === 'dashboard' ? 'Your Dashboard' : `${activeView}`}
+            </h1>
+            <LogActivityForm />
           </div>
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 overflow-auto">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
-            <Card id="goals">
-              <CardHeader>
-                <CardTitle>Daily Goal Tracker</CardTitle>
-                <CardDescription>
-                  Your progress towards a balanced digital life.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <DailyGoalTracker />
-              </CardContent>
-            </Card>
-            <Card id="activity">
-              <CardHeader>
-                <CardTitle>Recent Activity</CardTitle>
-                <CardDescription>
-                  A log of your recent digital interactions.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <RecentActivity />
-              </CardContent>
-            </Card>
-          </div>
-          <Card id="insights" className="mt-6">
-            <CardHeader>
-              <CardTitle>Personalized Insights</CardTitle>
-              <CardDescription>
-                AI-generated recommendations to improve your digital
-                well-being.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-foreground/80">
-                Based on your activity, we've noticed you spend a significant
-                amount of time on social media during work hours. Consider
-                scheduling specific 'social media breaks' to avoid context
-                switching and improve focus. Setting app timers on your phone
-                could also help you be more mindful of your usage.
-              </p>
-            </CardContent>
-          </Card>
+          <DashboardContent activeView={activeView} />
         </main>
         <Chatbot />
       </div>
